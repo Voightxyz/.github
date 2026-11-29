@@ -5,20 +5,23 @@
 <h1 align="center">Voight</h1>
 
 <p align="center">
-  Observability and debugging for AI agents and autonomous systems.<br />
-  Live traces, root-cause debugging and an audit trail for every run.
+  Infrastructure for AI agents and the apps built on them.<br />
+  An open-source LLM router, observability and debugging, and hosted agents.
 </p>
 
 <p align="center">
   <a href="https://voight.xyz">Website</a> ·
+  <a href="https://voight.xyz/router">Router</a> ·
   <a href="https://voight.xyz/company">Company</a> ·
   <a href="https://docs.voight.xyz">Docs</a> ·
-  <a href="https://docs.voight.xyz/quickstart">Quickstart</a> ·
   <a href="https://www.npmjs.com/org/voightxyz">npm</a> ·
+  <a href="https://pypi.org/project/voight-check/">PyPI</a> ·
   <a href="https://x.com/Voightxyz">X</a>
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@voightxyz/router"><img src="https://img.shields.io/npm/dm/%40voightxyz%2Frouter?label=%40voightxyz%2Frouter%20downloads&color=555" alt="@voightxyz/router monthly downloads" /></a>
+  <a href="https://pypi.org/project/voight-check/"><img src="https://img.shields.io/pypi/v/voight-check?label=voight-check&color=555" alt="voight-check version" /></a>
   <a href="https://www.npmjs.com/package/@voightxyz/sdk"><img src="https://img.shields.io/npm/dm/%40voightxyz%2Fsdk?label=%40voightxyz%2Fsdk%20downloads&color=555" alt="@voightxyz/sdk monthly downloads" /></a>
   <a href="https://pypi.org/project/bitfrost/"><img src="https://img.shields.io/pypi/dm/bitfrost?label=bitfrost%20downloads&color=555" alt="bitfrost monthly downloads" /></a>
   <a href="https://www.npmjs.com/package/@voightxyz/agents-mcp"><img src="https://img.shields.io/npm/v/%40voightxyz%2Fagents-mcp?label=agents-mcp&color=555" alt="@voightxyz/agents-mcp version" /></a>
@@ -26,7 +29,25 @@
 
 ---
 
-## What Voight does
+## Voight Router
+
+An open-source LLM router and gateway: use any OpenAI-compatible model, from a hosted provider or your own vLLM, llama.cpp, Ollama or LM Studio, in any coding agent or app that speaks the OpenAI or Anthropic API.
+
+- **Format translation, both ways.** Anthropic Messages or the OpenAI Responses API in, OpenAI Chat Completions to the model, the caller's format out, streaming and tool calls included.
+- **OpenRouter compatible.** OpenRouter code switches by changing the base URL.
+- **Tool call repair.** Broken tool-call arguments from open models are fixed before they reach the agent.
+- **Fallback** across upstreams, **zero runtime dependencies**, and tested setups for 12 coding agents.
+
+| Get it | What it is | Run |
+| --- | --- | --- |
+| [`router`](https://github.com/Voightxyz/router) | The router, as a command or a library | `npx @voightxyz/router` |
+| Container image | The same router without Node (linux/amd64, linux/arm64) | `docker run ghcr.io/voightxyz/router` |
+| [Binaries](https://github.com/Voightxyz/router/releases) | Single files for Linux, macOS and Windows, with checksums and build provenance | download and run |
+| [`voight-check`](https://github.com/Voightxyz/router/tree/main/python) | Checks whether a model behind any OpenAI-compatible endpoint is ready for coding agents | `pip install voight-check` |
+
+The **[hosted version](https://voight.xyz/router)** runs the same engine behind one Voight key, with pay-per-token billing and a dashboard for activity, logs and keys.
+
+## Observability
 
 Voight captures every prompt, tool call, model response, decision and error your agents and AI applications make, and turns that stream into three things:
 
@@ -36,7 +57,7 @@ Voight captures every prompt, tool call, model response, decision and error your
 
 It works with the agents you already have: coding agents (Claude Code, Cursor, Codex), production LLM apps (OpenAI, Anthropic, the Vercel AI SDK, any Python stack) and custom runtimes over a plain HTTP API. The same event model is built to extend to robots, drones and other physical autonomous systems.
 
-## Start here
+### Start here
 
 | Package | For | Install |
 | --- | --- | --- |
@@ -49,7 +70,7 @@ It works with the agents you already have: coding agents (Claude Code, Cursor, C
 
 Events from every package land in the same dashboard, under the same agent. Three capture levels (Minimal, Standard, Full) decide how much content leaves your machine; tokens, cost and latency always flow.
 
-## Don't have agents yet?
+## Voight Agents
 
 **[Voight Agents](https://agent.voight.xyz)** is a separate product: autonomous agents that Voight hosts and runs for you, live in about a minute on cloud or GPU, and observable with the platform from day one. It is built for the web3 market: each agent gets an on-chain identity and can run on decentralized GPU.
 
@@ -61,7 +82,8 @@ Events from every package land in the same dashboard, under the same agent. Thre
 
 ## Documentation
 
-- [Introduction](https://docs.voight.xyz/introduction) and [Quickstart](https://docs.voight.xyz/quickstart)
+- Router: [README](https://github.com/Voightxyz/router#readme), [guides for 12 coding agents](https://github.com/Voightxyz/router/tree/main/docs/guides) and the [translation reference](https://github.com/Voightxyz/router/blob/main/docs/translation.md)
+- Observability: [Introduction](https://docs.voight.xyz/introduction) and [Quickstart](https://docs.voight.xyz/quickstart)
 - [Codex sessions as traces](https://docs.voight.xyz/sdk/codex) · [Library mode](https://docs.voight.xyz/sdk/library-mode) · [HTTP API](https://docs.voight.xyz/sdk/http-api)
 - [Per-user cost attribution](https://docs.voight.xyz/concepts/per-user-spend)
 - [Trust and security](https://docs.voight.xyz/trust/overview): GDPR, OWASP LLM Top 10, NIST AI RMF, SOC 2 readiness
