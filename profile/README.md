@@ -5,13 +5,13 @@
 <h1 align="center">Voight</h1>
 
 <p align="center">
-  Infrastructure for AI agents and the apps built on them.<br />
-  An open-source LLM router, observability and debugging, and hosted agents.
+  The verified marketplace for AI models.<br />
+  Open models from verified providers through one API and one balance, hosted agents, and observability for all of them.
 </p>
 
 <p align="center">
   <a href="https://voight.xyz">Website</a> ·
-  <a href="https://voight.xyz/router">Router</a> ·
+  <a href="https://voight.xyz/router">Models</a> ·
   <a href="https://voight.xyz/company">Company</a> ·
   <a href="https://docs.voight.xyz">Docs</a> ·
   <a href="https://www.npmjs.com/org/voightxyz">npm</a> ·
@@ -29,7 +29,13 @@
 
 ---
 
-## Voight Router
+## Models: the verified marketplace
+
+**[Voight Models](https://voight.xyz/router)** is the verified marketplace for AI models: open models from verified providers, through one OpenAI- and Anthropic-compatible API and one balance. Each key can have its own monthly limit, and every call shows its model, tokens and exact cost. Voight is the first provider; more join as they pass verification.
+
+It runs on the open-source router below.
+
+## Open-source router
 
 An open-source LLM router and gateway: use any OpenAI-compatible model, from a hosted provider or your own vLLM, llama.cpp, Ollama or LM Studio, in any coding agent or app that speaks the OpenAI or Anthropic API.
 
@@ -45,7 +51,7 @@ An open-source LLM router and gateway: use any OpenAI-compatible model, from a h
 | [Binaries](https://github.com/Voightxyz/router/releases) | Single files for Linux, macOS and Windows, with checksums and build provenance | download and run |
 | [`voight-check`](https://github.com/Voightxyz/router/tree/main/python) | Checks whether a model behind any OpenAI-compatible endpoint is ready for coding agents | `pip install voight-check` |
 
-The **[hosted version](https://voight.xyz/router)** runs the same engine behind one Voight key, with pay-per-token billing and a dashboard for activity, logs and keys.
+**[Voight Models](https://voight.xyz/router)** runs the same engine behind one Voight key, with pay-as-you-go billing and a dashboard for activity, logs and keys.
 
 ## Observability
 
