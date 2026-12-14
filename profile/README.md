@@ -5,8 +5,8 @@
 <h1 align="center">Voight</h1>
 
 <p align="center">
-  The verified marketplace for AI models.<br />
-  Open models from verified providers through one API and one balance, hosted agents, and observability for all of them.
+  The Open Inference Market.<br />
+  One API to access open models from independent providers at the best available prices, hosted agents, and observability for all of them.
 </p>
 
 <p align="center">
@@ -29,9 +29,9 @@
 
 ---
 
-## Models: the verified marketplace
+## Models: the open inference market
 
-**[Voight Models](https://voight.xyz/router)** is the verified marketplace for AI models: open models from verified providers, through one OpenAI- and Anthropic-compatible API and one balance. Each key can have its own monthly limit, and every call shows its model, tokens and exact cost. Voight is the first provider; more join as they pass verification.
+**[Voight Models](https://voight.xyz/router)** is the open inference market: independent providers serve open models and set their prices, and you access them through one OpenAI- and Anthropic-compatible API and one balance, at the best available prices. Each key can have its own monthly limit, and every call shows its model, tokens and exact cost. Run models? Bring your GPUs, serve models and set your prices: [voight.xyz/providers](https://voight.xyz/providers).
 
 It runs on the open-source router below.
 
